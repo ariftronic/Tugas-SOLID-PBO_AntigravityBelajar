@@ -1,0 +1,40 @@
+from abc import ABC ,abstractmethod
+
+class Transportasi(ABC):
+
+  @abstractmethod
+  def hitung_ongkir(self, jarak):
+    pass
+
+  @abstractmethod
+  def lacak_status(self):
+    pass
+
+class SepedaMotor(Transportasi):
+  def hitung_ongkir(self, jarak):
+    return 5000 * jarak
+  
+  def lacak_status (self):
+    return "Kurir sedang meluncur di kemacetan"
+  
+class MobilBox(Transportasi):
+  def hitung_ongkir(self, jarak):
+    return (10000 * jarak) + 20000
+  
+  def lacak_status(self):
+    return "Mobil dalam perjalanan via jalan tol"
+  
+class Drone(Transportasi):
+  def hitung_ongkir(self, jarak):
+    return 15000 * jarak
+  
+  def lacak_status(self):
+    return "Drone sedang terbang menuju koordinat"
+  
+def proses_pengiriman(transport, jarak):
+  ongkir =transport.hitung_ongkir(jarak)
+  status = transport.lacak_status()
+  print(f"Ongkos Kirim : Rp{ongkir:,}")
+  print(f"Status       : {status}")
+
+proses_pengiriman(Drone(), 10)
